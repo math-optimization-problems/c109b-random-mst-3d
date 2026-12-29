@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower Bound 6390/10000 for the Three-Dimensional Random Euclidean MST Constant C_109b"
+  description: >-
+    Formalization proving C_109b > 6390/10000 for the three-dimensional random
+    Euclidean minimum spanning tree constant (teorth/optimizationproblems
+    constant 109b), combining empty-lune and 4-cycle bypass exclusion via an
+    80-box rational sector packing on [0, 43/50], isolated component counts
+    (k = 1, 2, 3) on [43/50, 103/50], and a sharded integer quadrature
+    certificate.
+  authors:
+    - "G. Du"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.MG"
+  msc2020:
+    - "60D05"
+    - "05C05"
+
+sources:
+  - title: "Optimization Problems: Constant 109b (Three-dimensional random Euclidean minimum spanning tree constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/109b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/109b.md"
+    relationship: "background"
+    note: "Public problem table cataloging bounds on the three-dimensional random Euclidean MST constant C_109b."
+  - title: "Growth Rates of Euclidean Minimal Spanning Trees with Power Weighted Edges"
+    authors:
+      - "J. Michael Steele"
+    id: "doi:10.1214/aop/1176991596"
+    type: "paper"
+    relationship: "background"
+    note: "Establishes almost-sure and L^1 convergence of L_n / n^(2/3) for Euclidean minimum spanning trees (Ann. Probab. 16(4), 1988)."
+  - title: "The Minimum Spanning Tree Constant in Geometrical Probability and Under the Independent Model: A Unified Approach"
+    authors:
+      - "Florin Avram"
+      - "Dimitris Bertsimas"
+    id: "doi:10.1214/aoap/1177005773"
+    type: "paper"
+    relationship: "adapts"
+    note: "Kruskal component integral representation and isolated-component lower bounds for Euclidean MST constants (Ann. Appl. Probab. 2(1), 1992); adapted here in 3D with empty-lune 4-cycle bypass exclusion."
+  - title: "Probability Theory of Classical Euclidean Optimization Problems"
+    authors:
+      - "Joseph E. Yukich"
+    id: "doi:10.1007/bfb0093472"
+    type: "book"
+    relationship: "background"
+    note: "Monograph reference on subadditive Euclidean functionals and minimum spanning trees (Lecture Notes in Mathematics 1675, Springer, 1998)."
+
+status:
+  scope: >-
+    Formal proof of Poisson109b.lower_bound in Lean 4.36.0 and Mathlib v4.36.0.
+    Solution.lean and its dependencies contain zero sorry and zero native_decide
+    (Challenge.lean retains one placeholder sorry for Comparator).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Poisson109b.lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline construction of the 80-box rational sector packing and 48-bit
+        fixed-point integer quadrature certificate, plus Lean 4.36.0
+        formalization of 3D geometric volumes and finite-n expectation bounds.
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+fidelity:
+  divergences:
+    - >-
+      Challenge.lean states the lower bound for any constant c that is the
+      almost-sure limit of mstLen (X_1, ..., X_n) / n^(2/3) for i.i.d. uniform
+      points in [0, 1]^3; existence of this limit follows from Steele (1988)
+      and is taken as a hypothesis rather than reproved here.
